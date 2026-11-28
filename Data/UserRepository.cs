@@ -1,8 +1,10 @@
 ﻿using BudgetTracker.Helpers;
+using BudgetTracker.Models;
 using Microsoft.Data.Sqlite;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection.Metadata.Ecma335;
 using System.Text;
 using System.Threading.Tasks;
 
@@ -12,8 +14,6 @@ namespace BudgetTracker.Data
     {
         public bool RegisterUser(string username, string password)
         {
-            // Implementation for registering a user
-
             using var conn = DatabaseHelper.GetConnection();
             conn.Open();
 
@@ -36,9 +36,27 @@ namespace BudgetTracker.Data
             return true;
         }
 
-        public void LoginUser(string username, string password)
+        public User? LoginUser(string username, string password)
         {
-            // Implementation for logging in a user
+            using var conn = DatabaseHelper.GetConnection();
+            conn.Open();
+
+            string sql = "SELECT Id, Username FROM Users WHERE Username = @u AND PasswordHash = @p";
+            using var cmd = new SqliteCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@u", username);
+            cmd.Parameters.AddWithValue("@p", PasswordHelper.HashPassword(password));
+
+            using var reader = cmd.ExecuteReader();
+            if (reader.Read()) // Check if a record was found
+            {
+                return new User
+                {
+                    Id = reader.GetInt32(0),
+                    Username = reader.GetString(1)
+                };
+            }
+
+            return null;
         }
     }
 }
