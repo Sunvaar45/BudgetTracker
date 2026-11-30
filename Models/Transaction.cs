@@ -11,6 +11,13 @@ namespace BudgetTracker.Models
         public int Id { get; set; }
         public int UserId { get; set; }
         public TransactionType Type { get; set; }
+        public string TypeText => Type switch
+        {
+            TransactionType.Expense => "Gider",
+            TransactionType.Income => "Gelir",
+            TransactionType.ShoppingCartItem => "Alışveriş Sepeti Öğesi",
+            _ => "Bilinmeyen"
+        };
         public decimal Amount { get; set; }
         public string Category { get; set; } = string.Empty;
         public DateTime Date { get; set; }

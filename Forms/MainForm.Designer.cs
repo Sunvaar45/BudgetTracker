@@ -49,15 +49,15 @@
             dgvTransactions.AllowUserToAddRows = false;
             dgvTransactions.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvTransactions.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dgvTransactions.Location = new Point(12, 174);
+            dgvTransactions.Location = new Point(12, 12);
             dgvTransactions.Name = "dgvTransactions";
             dgvTransactions.ReadOnly = true;
-            dgvTransactions.Size = new Size(704, 429);
+            dgvTransactions.Size = new Size(704, 591);
             dgvTransactions.TabIndex = 1;
             // 
             // btnAddTransaction
             // 
-            btnAddTransaction.Location = new Point(738, 174);
+            btnAddTransaction.Location = new Point(732, 12);
             btnAddTransaction.Name = "btnAddTransaction";
             btnAddTransaction.Size = new Size(131, 38);
             btnAddTransaction.TabIndex = 2;
