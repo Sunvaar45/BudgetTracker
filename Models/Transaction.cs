@@ -19,8 +19,8 @@ namespace BudgetTracker.Models
 
     public enum TransactionType
     {
-        Expense = 0,
-        Income = 1,
+        Expense = 0, // Gider
+        Income = 1, // Gelir
         ShoppingCartItem = 2
     }
 }

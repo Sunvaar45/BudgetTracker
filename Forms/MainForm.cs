@@ -23,5 +23,11 @@ namespace BudgetTracker.Forms
             Session.CurrentUser = null;
             this.Close();
         }
+
+        private void btnAddTransaction_Click(object sender, EventArgs e)
+        {
+            var addTransactionForm = new AddTransactionForm();
+            addTransactionForm.ShowDialog();
+        }
     }
 }
