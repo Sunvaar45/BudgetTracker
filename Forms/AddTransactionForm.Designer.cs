@@ -170,7 +170,7 @@
             Controls.Add(nudAmount);
             Controls.Add(cmbType);
             Name = "AddTransactionForm";
-            Text = "AddTransactionForm";
+            Text = "Gelir / Gider Ekle";
             ((System.ComponentModel.ISupportInitialize)nudAmount).EndInit();
             ResumeLayout(false);
             PerformLayout();

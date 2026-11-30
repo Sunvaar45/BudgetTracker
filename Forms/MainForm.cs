@@ -22,12 +22,7 @@ namespace BudgetTracker.Forms
             InitializeComponent();
 
             LoadTransactions();
-        }
-
-        private void btnLogout_Click(object sender, EventArgs e)
-        {
-            Session.CurrentUser = null;
-            this.Close();
+            InitializeFilterControls();
         }
 
         private void btnAddTransaction_Click(object sender, EventArgs e)
@@ -37,12 +32,10 @@ namespace BudgetTracker.Forms
             LoadTransactions();
         }
 
-        private void LoadTransactions()
+        private void LoadTransactions(DateTime? startDate = null, DateTime? endDate = null, string? category = null)
         {
             dgvTransactions.Rows.Clear();
             dgvTransactions.Columns.Clear();
-
-            var transactions = _transactionRepo.GetTransactions(Session.CurrentUser!.Id);
 
             dgvTransactions.Columns.Add("Type", "Tür");
             dgvTransactions.Columns.Add("Amount", "Tutar");
@@ -50,27 +43,65 @@ namespace BudgetTracker.Forms
             dgvTransactions.Columns.Add("Date", "Tarih");
             dgvTransactions.Columns.Add("Description", "Açıklama");
 
-            int i = 0;
-            int j = transactions.Count - 1;
-            while (i <= j)
+            var transactions = _transactionRepo.GetTransactions(Session.CurrentUser!.Id, startDate, endDate, category);
+            foreach (var transaction in transactions)
             {
-                var transaction = transactions[i];
                 string type = "";
-                if (transaction.Type == TransactionType.Expense) 
+                if (transaction.Type == TransactionType.Expense)
                 {
                     type = "Gider";
                 }
-                else if (transaction.Type == TransactionType.Income) 
+                else if (transaction.Type == TransactionType.Income)
                 {
                     type = "Gelir";
                 }
-                else if (transaction.Type == TransactionType.ShoppingCartItem) 
-                {
-                    type = "Sepet Eşyası";
-                }
-                dgvTransactions.Rows.Add(type, transaction.Amount, transaction.Category, transaction.Date.ToString("dd.MM.yyyy"), transaction.Description);
-                i++;
+
+                dgvTransactions.Rows.Add(
+                    type,
+                    transaction.Amount,
+                    transaction.Category,
+                    transaction.Date.ToString("dd.MM.yyyy"),
+                    transaction.Description
+                );
             }
+        }
+
+        private void InitializeFilterControls()
+        {
+            cmbFilterCategory.Items.Clear();
+            cmbFilterCategory.Items.AddRange(new[] { "Tümü", "Gıda", "Ulaşım", "Fatura", "Eğlence", "Sağlık", "Maaş", "Diğer" });
+            cmbFilterCategory.SelectedIndex = 0;
+            dtpFilterStartDate.Value = DateTime.Now.AddMonths(-1);
+            dtpFilterEndDate.Value = DateTime.Now;
+        }
+
+        private void btnFilter_Click(object sender, EventArgs e)
+        {
+            if (dtpFilterStartDate.Value > dtpFilterEndDate.Value)
+            {
+                MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            string? selectedCategory = null;
+            if (cmbFilterCategory.SelectedIndex != 0)
+            {
+                selectedCategory = cmbFilterCategory.SelectedItem!.ToString();
+            }
+
+            LoadTransactions(dtpFilterStartDate.Value, dtpFilterEndDate.Value, selectedCategory);
+        }
+
+        private void btnClearFilter_Click(object sender, EventArgs e)
+        {
+            InitializeFilterControls();
+            LoadTransactions();
+        }
+
+        private void btnLogout_Click(object sender, EventArgs e)
+        {
+            Session.CurrentUser = null;
+            this.Close();
         }
     }
 }
