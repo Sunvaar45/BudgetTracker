@@ -1,5 +1,6 @@
 ﻿using BudgetTracker.Data;
 using BudgetTracker.Helpers;
+using BudgetTracker.Models;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
@@ -38,35 +39,37 @@ namespace BudgetTracker.Forms
 
         private void LoadTransactions()
         {
+            dgvTransactions.Rows.Clear();
+            dgvTransactions.Columns.Clear();
+
             var transactions = _transactionRepo.GetTransactions(Session.CurrentUser!.Id);
-            dgvTransactions.DataSource = transactions;
 
-            // hide unnecessary columns
-            if (dgvTransactions.Columns["Id"] != null) {
-                dgvTransactions.Columns["Id"].Visible = false;
-            }
-            if (dgvTransactions.Columns["UserId"] != null) {
-                dgvTransactions.Columns["UserId"].Visible = false;
-            }
-            if (dgvTransactions.Columns["Type"] != null) {
-                dgvTransactions.Columns["Type"].Visible = false;
-            }
+            dgvTransactions.Columns.Add("Type", "Tür");
+            dgvTransactions.Columns.Add("Amount", "Tutar");
+            dgvTransactions.Columns.Add("Category", "Kategori");
+            dgvTransactions.Columns.Add("Date", "Tarih");
+            dgvTransactions.Columns.Add("Description", "Açıklama");
 
-            // translate column headers
-            if (dgvTransactions.Columns["TypeText"] != null) {                 
-                dgvTransactions.Columns["TypeText"].HeaderText = "Tür";
-            }
-            if (dgvTransactions.Columns["Amount"] != null) {
-                dgvTransactions.Columns["Amount"].HeaderText = "Tutar";
-            }
-            if (dgvTransactions.Columns["Category"] != null) {
-                dgvTransactions.Columns["Category"].HeaderText = "Kategori";
-            }
-            if (dgvTransactions.Columns["Date"] != null) {
-                dgvTransactions.Columns["Date"].HeaderText = "Tarih";
-            }
-            if (dgvTransactions.Columns["Description"] != null) {
-                dgvTransactions.Columns["Description"].HeaderText = "Açıklama";
+            int i = 0;
+            int j = transactions.Count - 1;
+            while (i <= j)
+            {
+                var transaction = transactions[i];
+                string type = "";
+                if (transaction.Type == TransactionType.Expense) 
+                {
+                    type = "Gider";
+                }
+                else if (transaction.Type == TransactionType.Income) 
+                {
+                    type = "Gelir";
+                }
+                else if (transaction.Type == TransactionType.ShoppingCartItem) 
+                {
+                    type = "Sepet Eşyası";
+                }
+                dgvTransactions.Rows.Add(type, transaction.Amount, transaction.Category, transaction.Date.ToString("dd.MM.yyyy"), transaction.Description);
+                i++;
             }
         }
     }
