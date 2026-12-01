@@ -39,6 +39,12 @@
             label3 = new Label();
             btnFilter = new Button();
             btnClearFilter = new Button();
+            lblIncomeHeader = new Label();
+            lblExpenseHeader = new Label();
+            lblNetStatusHeader = new Label();
+            lblIncome = new Label();
+            lblExpense = new Label();
+            lblNetStatus = new Label();
             ((System.ComponentModel.ISupportInitialize)dgvTransactions).BeginInit();
             SuspendLayout();
             // 
@@ -127,7 +133,7 @@
             // 
             // btnFilter
             // 
-            btnFilter.Location = new Point(732, 218);
+            btnFilter.Location = new Point(733, 218);
             btnFilter.Name = "btnFilter";
             btnFilter.Size = new Size(75, 23);
             btnFilter.TabIndex = 9;
@@ -145,11 +151,73 @@
             btnClearFilter.UseVisualStyleBackColor = true;
             btnClearFilter.Click += btnClearFilter_Click;
             // 
+            // lblIncomeHeader
+            // 
+            lblIncomeHeader.AutoSize = true;
+            lblIncomeHeader.Location = new Point(733, 261);
+            lblIncomeHeader.Name = "lblIncomeHeader";
+            lblIncomeHeader.Size = new Size(37, 15);
+            lblIncomeHeader.TabIndex = 11;
+            lblIncomeHeader.Text = "Gelir: ";
+            // 
+            // lblExpenseHeader
+            // 
+            lblExpenseHeader.AutoSize = true;
+            lblExpenseHeader.Location = new Point(732, 290);
+            lblExpenseHeader.Name = "lblExpenseHeader";
+            lblExpenseHeader.Size = new Size(38, 15);
+            lblExpenseHeader.TabIndex = 12;
+            lblExpenseHeader.Text = "Gider:";
+            // 
+            // lblNetStatusHeader
+            // 
+            lblNetStatusHeader.AutoSize = true;
+            lblNetStatusHeader.Location = new Point(732, 319);
+            lblNetStatusHeader.Name = "lblNetStatusHeader";
+            lblNetStatusHeader.Size = new Size(68, 15);
+            lblNetStatusHeader.TabIndex = 13;
+            lblNetStatusHeader.Text = "Kar / Zarar: ";
+            // 
+            // lblIncome
+            // 
+            lblIncome.AutoSize = true;
+            lblIncome.ForeColor = Color.Green;
+            lblIncome.Location = new Point(776, 261);
+            lblIncome.Name = "lblIncome";
+            lblIncome.Size = new Size(22, 15);
+            lblIncome.TabIndex = 14;
+            lblIncome.Text = "---";
+            // 
+            // lblExpense
+            // 
+            lblExpense.AutoSize = true;
+            lblExpense.ForeColor = Color.Red;
+            lblExpense.Location = new Point(776, 290);
+            lblExpense.Name = "lblExpense";
+            lblExpense.Size = new Size(22, 15);
+            lblExpense.TabIndex = 15;
+            lblExpense.Text = "---";
+            // 
+            // lblNetStatus
+            // 
+            lblNetStatus.AutoSize = true;
+            lblNetStatus.Location = new Point(806, 319);
+            lblNetStatus.Name = "lblNetStatus";
+            lblNetStatus.Size = new Size(22, 15);
+            lblNetStatus.TabIndex = 16;
+            lblNetStatus.Text = "---";
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1015, 615);
+            Controls.Add(lblNetStatus);
+            Controls.Add(lblExpense);
+            Controls.Add(lblIncome);
+            Controls.Add(lblNetStatusHeader);
+            Controls.Add(lblExpenseHeader);
+            Controls.Add(lblIncomeHeader);
             Controls.Add(btnClearFilter);
             Controls.Add(btnFilter);
             Controls.Add(label3);
@@ -181,5 +249,11 @@
         private Label label3;
         private Button btnFilter;
         private Button btnClearFilter;
+        private Label lblIncomeHeader;
+        private Label lblExpenseHeader;
+        private Label lblNetStatusHeader;
+        private Label lblIncome;
+        private Label lblExpense;
+        private Label lblNetStatus;
     }
 }

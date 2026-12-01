@@ -21,63 +21,25 @@ namespace BudgetTracker.Forms
         {
             InitializeComponent();
 
-            LoadTransactions();
             InitializeFilterControls();
+            FilterAndListTransactions();
         }
 
         private void btnAddTransaction_Click(object sender, EventArgs e)
         {
             var addTransactionForm = new AddTransactionForm();
             addTransactionForm.ShowDialog();
-            LoadTransactions();
-        }
-
-        private void LoadTransactions(DateTime? startDate = null, DateTime? endDate = null, string? category = null)
-        {
-            dgvTransactions.Rows.Clear();
-            dgvTransactions.Columns.Clear();
-
-            dgvTransactions.Columns.Add("Type", "Tür");
-            dgvTransactions.Columns.Add("Amount", "Tutar");
-            dgvTransactions.Columns.Add("Category", "Kategori");
-            dgvTransactions.Columns.Add("Date", "Tarih");
-            dgvTransactions.Columns.Add("Description", "Açıklama");
-
-            var transactions = _transactionRepo.GetTransactions(Session.CurrentUser!.Id, startDate, endDate, category);
-            foreach (var transaction in transactions)
-            {
-                string type = "";
-                if (transaction.Type == TransactionType.Expense)
-                {
-                    type = "Gider";
-                }
-                else if (transaction.Type == TransactionType.Income)
-                {
-                    type = "Gelir";
-                }
-
-                dgvTransactions.Rows.Add(
-                    type,
-                    transaction.Amount,
-                    transaction.Category,
-                    transaction.Date.ToString("dd.MM.yyyy"),
-                    transaction.Description
-                );
-            }
-        }
-
-        private void InitializeFilterControls()
-        {
-            cmbFilterCategory.Items.Clear();
-            cmbFilterCategory.Items.AddRange(new[] { "Tümü", "Gıda", "Ulaşım", "Fatura", "Eğlence", "Sağlık", "Maaş", "Diğer" });
-            cmbFilterCategory.SelectedIndex = 0;
-            dtpFilterStartDate.Value = DateTime.Now.AddMonths(-1);
-            dtpFilterEndDate.Value = DateTime.Now;
+            FilterAndListTransactions();
         }
 
         private void btnFilter_Click(object sender, EventArgs e)
         {
-            if (dtpFilterStartDate.Value > dtpFilterEndDate.Value)
+            FilterAndListTransactions();
+        }
+
+        private void FilterAndListTransactions()
+        {
+            if (dtpFilterStartDate.Value.Date > dtpFilterEndDate.Value.Date)
             {
                 MessageBox.Show("Başlangıç tarihi, bitiş tarihinden büyük olamaz.", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return;
@@ -92,10 +54,82 @@ namespace BudgetTracker.Forms
             LoadTransactions(dtpFilterStartDate.Value, dtpFilterEndDate.Value, selectedCategory);
         }
 
+        private void LoadTransactions(DateTime? startDate = null, DateTime? endDate = null, string? category = null)
+        {
+            dgvTransactions.Rows.Clear();
+            dgvTransactions.Columns.Clear();
+
+            dgvTransactions.Columns.Add("Type", "Tür");
+            dgvTransactions.Columns.Add("Amount", "Tutar");
+            dgvTransactions.Columns.Add("Category", "Kategori");
+            dgvTransactions.Columns.Add("Date", "Tarih");
+            dgvTransactions.Columns.Add("Description", "Açıklama");
+
+            decimal expenseAmount = 0;
+            decimal incomeAmount = 0;
+
+            var transactions = _transactionRepo.GetTransactions(Session.CurrentUser!.Id, startDate, endDate, category);
+            foreach (var transaction in transactions)
+            {
+                string type = "";
+                if (transaction.Type == TransactionType.Expense)
+                {
+                    type = "Gider";
+                    expenseAmount += transaction.Amount;
+                }
+                else if (transaction.Type == TransactionType.Income)
+                {
+                    type = "Gelir";
+                    incomeAmount += transaction.Amount;
+                }
+
+                dgvTransactions.Rows.Add(
+                    type,
+                    transaction.Amount,
+                    transaction.Category,
+                    transaction.Date.ToString("dd.MM.yyyy"),
+                    transaction.Description
+                );
+            }
+            decimal netAmount = incomeAmount - expenseAmount;
+
+            lblIncome.Text = incomeAmount.ToString();
+            lblExpense.Text = expenseAmount.ToString();
+
+            if (netAmount < 0)
+            {
+                lblNetStatus.ForeColor = Color.Red;
+            }
+            else if (netAmount > 0)
+            {
+                lblNetStatus.ForeColor = Color.Green;
+            }
+            else
+            {
+                lblNetStatus.ForeColor = Color.Black;
+            }
+            lblNetStatus.Text = netAmount.ToString();
+        }
+
+        private void InitializeFilterControls()
+        {
+            cmbFilterCategory.Items.Clear();
+            cmbFilterCategory.Items.AddRange(new[] { "Tümü", "Gıda", "Ulaşım", "Fatura", "Eğlence", "Sağlık", "Maaş", "Diğer" });
+            cmbFilterCategory.SelectedIndex = 0;
+
+            dtpFilterStartDate.Format = DateTimePickerFormat.Custom;
+            dtpFilterStartDate.CustomFormat = "dd.MM.yyyy";
+            dtpFilterStartDate.Value = DateTime.Today.AddMonths(-1);
+
+            dtpFilterEndDate.Format = DateTimePickerFormat.Custom;
+            dtpFilterEndDate.CustomFormat = "dd.MM.yyyy";
+            dtpFilterEndDate.Value = DateTime.Now;
+        }
+
         private void btnClearFilter_Click(object sender, EventArgs e)
         {
             InitializeFilterControls();
-            LoadTransactions();
+            FilterAndListTransactions();
         }
 
         private void btnLogout_Click(object sender, EventArgs e)

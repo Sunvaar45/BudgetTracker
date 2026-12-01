@@ -20,11 +20,7 @@ namespace BudgetTracker.Forms
         {
             InitializeComponent();
 
-            cmbType.Items.AddRange(new[] { "Gider", "Gelir" });
-            cmbType.SelectedIndex = 0;
-
-            cmbCategory.Items.AddRange(new[] { "Gıda", "Ulaşım", "Fatura", "Eğlence", "Sağlık", "Maaş", "Diğer" });
-            cmbCategory.SelectedIndex = 0;
+            InitializeAddingOptions();
         }
 
         private void btnSave_Click(object sender, EventArgs e)
@@ -53,6 +49,21 @@ namespace BudgetTracker.Forms
         private void btnCancel_Click(object sender, EventArgs e)
         {
             Close();
+        }
+
+        private void InitializeAddingOptions()
+        {
+            cmbType.Items.Clear();
+            cmbType.Items.AddRange(new[] { "Gider", "Gelir" });
+            cmbType.SelectedIndex = 0;
+
+            cmbCategory.Items.Clear();
+            cmbCategory.Items.AddRange(new[] { "Gıda", "Ulaşım", "Fatura", "Eğlence", "Sağlık", "Maaş", "Diğer" });
+            cmbCategory.SelectedIndex = 0;
+
+            dtpDate.Format = DateTimePickerFormat.Custom;
+            dtpDate.CustomFormat = "dd.MM.yyyy";
+            dtpDate.Value = DateTime.Now;
         }
     }
 }
