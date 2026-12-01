@@ -89,7 +89,9 @@
             Controls.Add(txtPasswordRegisterConfirm);
             Controls.Add(txtPasswordRegister);
             Controls.Add(txtUsernameRegister);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "RegisterForm";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Kayıt Formu";
             ResumeLayout(false);
             PerformLayout();

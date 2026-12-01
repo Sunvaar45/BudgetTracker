@@ -86,5 +86,46 @@ namespace BudgetTracker.Data
 
             return list;
         }
+
+
+        //-----------------------
+        public void Update(Transaction transaction) //istek listesi için güncelleme yapma
+        {
+            using var conn = DatabaseHelper.GetConnection();
+            conn.Open();
+
+            string sql = @"UPDATE Transactions 
+                   SET Type = @type, 
+                       Amount = @amount, 
+                       Category = @category, 
+                       Date = @date, 
+                       Description = @description 
+                   WHERE Id = @id AND UserId = @userId";
+
+            using var cmd = new SqliteCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@type", (int)transaction.Type);
+            cmd.Parameters.AddWithValue("@amount", transaction.Amount);
+            cmd.Parameters.AddWithValue("@category", transaction.Category);
+            cmd.Parameters.AddWithValue("@date", transaction.Date.ToString("yyyy-MM-dd"));
+            cmd.Parameters.AddWithValue("@description", transaction.Description ?? string.Empty);
+            cmd.Parameters.AddWithValue("@id", transaction.Id);
+            cmd.Parameters.AddWithValue("@userId", transaction.UserId);
+            cmd.ExecuteNonQuery();
+        }
+
+        public void Delete(int id, int userId) //istek listesi için silme
+        {
+            using var conn = DatabaseHelper.GetConnection();
+            conn.Open();
+
+            string sql = "DELETE FROM Transactions WHERE Id = @id AND UserId = @userId";
+
+            using var cmd = new SqliteCommand(sql, conn);
+            cmd.Parameters.AddWithValue("@id", id);
+            cmd.Parameters.AddWithValue("@userId", userId);
+            cmd.ExecuteNonQuery();
+        }
     }
+    
+
 }

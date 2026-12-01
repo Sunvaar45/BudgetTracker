@@ -139,7 +139,7 @@
             label4.AutoSize = true;
             label4.Location = new Point(151, 153);
             label4.Name = "label4";
-            label4.Size = new Size(33, 15);
+            label4.Size = new Size(32, 15);
             label4.TabIndex = 11;
             label4.Text = "Tarih";
             // 
@@ -169,7 +169,9 @@
             Controls.Add(cmbCategory);
             Controls.Add(nudAmount);
             Controls.Add(cmbType);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "AddTransactionForm";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Gelir / Gider Ekle";
             ((System.ComponentModel.ISupportInitialize)nudAmount).EndInit();
             ResumeLayout(false);

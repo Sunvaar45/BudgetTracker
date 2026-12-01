@@ -71,6 +71,8 @@ namespace BudgetTracker.Forms
             var transactions = _transactionRepo.GetTransactions(Session.CurrentUser!.Id, startDate, endDate, category);
             foreach (var transaction in transactions)
             {
+                if ((int)transaction.Type == 2)
+                    continue;
                 string type = "";
                 if (transaction.Type == TransactionType.Expense)
                 {
@@ -136,6 +138,13 @@ namespace BudgetTracker.Forms
         {
             Session.CurrentUser = null;
             this.Close();
+        }
+
+        private void btnWishList_Click(object sender, EventArgs e)
+        {
+            using var wishListForm = new WishListForm();
+            wishListForm.ShowDialog();
+            FilterAndListTransactions();
         }
     }
 }

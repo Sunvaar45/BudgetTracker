@@ -45,6 +45,7 @@
             lblIncome = new Label();
             lblExpense = new Label();
             lblNetStatus = new Label();
+            btnWishList = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvTransactions).BeginInit();
             SuspendLayout();
             // 
@@ -118,7 +119,7 @@
             label2.AutoSize = true;
             label2.Location = new Point(859, 166);
             label2.Name = "label2";
-            label2.Size = new Size(48, 15);
+            label2.Size = new Size(47, 15);
             label2.TabIndex = 7;
             label2.Text = "İlk Tarih";
             // 
@@ -127,7 +128,7 @@
             label3.AutoSize = true;
             label3.Location = new Point(859, 195);
             label3.Name = "label3";
-            label3.Size = new Size(56, 15);
+            label3.Size = new Size(55, 15);
             label3.TabIndex = 8;
             label3.Text = "Son Tarih";
             // 
@@ -207,11 +208,22 @@
             lblNetStatus.TabIndex = 16;
             lblNetStatus.Text = "---";
             // 
+            // btnWishList
+            // 
+            btnWishList.Location = new Point(872, 38);
+            btnWishList.Name = "btnWishList";
+            btnWishList.Size = new Size(131, 38);
+            btnWishList.TabIndex = 17;
+            btnWishList.Text = "İstek Listem";
+            btnWishList.UseVisualStyleBackColor = true;
+            btnWishList.Click += btnWishList_Click;
+            // 
             // MainForm
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1015, 615);
+            Controls.Add(btnWishList);
             Controls.Add(lblNetStatus);
             Controls.Add(lblExpense);
             Controls.Add(lblIncome);
@@ -229,7 +241,9 @@
             Controls.Add(btnAddTransaction);
             Controls.Add(dgvTransactions);
             Controls.Add(btnLogout);
+            FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "MainForm";
+            StartPosition = FormStartPosition.CenterParent;
             Text = "Ana Sayfa";
             ((System.ComponentModel.ISupportInitialize)dgvTransactions).EndInit();
             ResumeLayout(false);
@@ -255,5 +269,6 @@
         private Label lblIncome;
         private Label lblExpense;
         private Label lblNetStatus;
+        private Button btnWishList;
     }
 }

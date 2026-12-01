@@ -42,7 +42,7 @@ namespace BudgetTracker.Forms
             MessageBox.Show("Giriş başarılı!", "Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
             Session.CurrentUser = user;
             this.Hide();
-            
+
             // show main form after login
             using var mainForm = new MainForm();
             mainForm.ShowDialog();
@@ -65,6 +65,11 @@ namespace BudgetTracker.Forms
             }
 
             Show();
+        }
+
+        private void btnExit_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
         }
     }
 }
