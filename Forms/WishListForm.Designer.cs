@@ -112,7 +112,7 @@
             FormBorderStyle = FormBorderStyle.FixedSingle;
             Name = "WishListForm";
             StartPosition = FormStartPosition.CenterParent;
-            Text = "WishListForm";
+            Text = "İstek Listesi";
             ((System.ComponentModel.ISupportInitialize)dgvWishList).EndInit();
             ResumeLayout(false);
         }
